@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trending Caption Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; background-color: #f0f0f0; }
+        h1 { color: #333; }
+        input, button { margin: 10px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { background-color: #4CAF50; color: white; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        #caption { margin-top: 20px; font-size: 18px; color: #333; padding: 10px; background-color: #fff; border-radius: 5px; max-width: 400px; margin: 20px auto; }
+        #loading { display: none; color: #666; }
+        footer { margin-top: 40px; font-size: 14px; color: #666; }
+        footer a { color: #4CAF50; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        .copy-btn { background-color: #2196F3; margin-left: 10px; }
+        .copy-btn:hover { background-color: #0b7dda; }
+    </style>
+</head>
+<body>
+    <h1>Trending Caption Generator</h1>
+    <p>Enter a topic to generate a trending social media caption!</p>
+    <input type="text" id="topic" placeholder="e.g., beach vacation, coffee time">
+    <button onclick="generateCaption()">Generate Caption</button>
+    <div id="loading">Generating...</div>
+    <div id="caption"></div>
+
+    <footer>
+        Follow me on Instagram: <a href="https://www.instagram.com/arzu_editer" target="_blank">@arzu_editer</a>
+    </footer>
+
+    <script>
+        // Note: This is a client-side example. For real AI generation, you need a backend server (like the Node.js code from before).
+        // Here, I'm simulating a simple caption for demo. Replace with actual API call to your backend.
+
+        async function generateCaption() {
+            const topic = document.getElementById('topic').value.trim();
+            if (!topic) {
+                alert('Please enter a topic.');
+                return;
+            }
+
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('caption').innerHTML = '';
+
+            // Simulate API call (replace with real fetch to your backend, e.g., http://localhost:3000/generate)
+            // For demo, using a simple template. In real use, call your server.
+            setTimeout(() => {
+                const captions = [
+                    `Chilling at the ${topic} like it's nobody's business! 🌴 #${topic.replace(/\s+/g, '')}Vibes #TrendingNow`,
+                    `Who needs anything else when ${topic} is this epic? 😍 #${topic.replace(/\s+/g, '')}Life #Viral`,
+                    `Just dropped: My ultimate ${topic} guide! What's yours? 💥 #${topic.replace(/\s+/g, '')} #SocialMedia`
+                ];
+                const randomCaption = captions[Math.floor(Math.random() * captions.length)];
+                document.getElementById('caption').innerHTML = `<span id="caption-text">${randomCaption}</span> <button class="copy-btn" onclick="copyCaption()">Copy</button>`;
+                document.getElementById('loading').style.display = 'none';
+            }, 1000); // Simulate delay
+
+            // Real implementation: Uncomment and modify below to call your backend
+            /*
+            try {
+                const response = await fetch('http://localhost:3000/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topic })
+                });
+                const data = await response.json();
+                document.getElementById('caption').innerHTML = `<span id="caption-text">${data.caption}</span> <button class="copy-btn" onclick="copyCaption()">Copy</button>`;
+            } catch (error) {
+                document.getElementById('caption').innerHTML = 'Error generating caption. Try again.';
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+            */
+        }
+
+        async function copyCaption() {
+            const captionText = document.getElementById('caption-text').innerText;
+            try {
+                await navigator.clipboard.writeText(captionText);
+                alert('Caption copied to clipboard!');
+            } catch (err) {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = captionText;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Caption copied to clipboard!');
+            }
+        }
+    </script>
+</body>
+</html>
